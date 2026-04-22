@@ -2,7 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from shared.app_exception import AppException
 from contextlib import asynccontextmanager
-from books.model import Book
+from shared.model import Book
 from shared.dbcontext import init_db
 
 @asynccontextmanager

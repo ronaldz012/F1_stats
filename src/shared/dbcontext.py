@@ -33,20 +33,18 @@ async def create_database_if_not_exists():
         await conn.close()
 
 
-engine = AsyncEngine(
-    create_engine(
-        url=settings.DATA_BASE_URL,
-        echo=True,
-    )
-)
 
+engine = create_async_engine(
+    url=settings.DATA_BASE_URL,
+    echo=True,
+)
 
 
 async def init_db():
     await create_database_if_not_exists()
 
     async with engine.begin() as conn:
-        from books.model import Book
+        from .model import Book
         await conn.run_sync(SQLModel.metadata.create_all)
         print("Tablas creadas o ya existentes.")
 
